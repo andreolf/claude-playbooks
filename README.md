@@ -46,6 +46,13 @@ playbook run audit_contract \
 
 **Output**: A structured audit prompt with your contract code embedded, saved to `out/` and printed to your terminal.
 
+### Quick Demo: Review a PR with stdin
+
+```bash
+# Pipe git diff directly into a PR review prompt
+git diff HEAD~1 | playbook run review_pr --stdin --vars repo="my-app" --vars title="Latest changes" --vars risk="medium"
+```
+
 ---
 
 ## Core vs Packs
@@ -71,10 +78,10 @@ Located in `packs/<pack-name>/` - specialized, domain-specific templates:
 
 ```
 packs/
-├── security-audits/        # Advanced audit playbooks
+├── examples/               # Sample pack (included)
 │   ├── meta/manifest.json
 │   └── playbooks/*.md
-└── custom-pack/
+└── your-pack/
     ├── meta/manifest.json
     └── playbooks/*.md
 ```
@@ -83,13 +90,13 @@ packs/
 
 ```bash
 # List playbooks in a pack
-playbook list --pack security-audits
+playbook list --pack examples
 
 # Run playbook from pack
-playbook run deep_audit --pack security-audits --vars project="DeFi"
+playbook run hello_world --pack examples --vars name="World" --vars language="English"
 
 # Pack requires license? Set environment variable:
-export SECURITY_PACK_LICENSE="your-license-key"
+export YOUR_PACK_LICENSE="your-license-key"
 ```
 
 **Creating Packs:**
@@ -143,9 +150,9 @@ Examples:
   git diff | playbook run review_pr --stdin --vars repo="my-app" --vars title="Add auth"
 
   # Use pack
-  playbook run deep_audit --pack security-audits \
-    --vars project="MyProject" \
-    --input contract.sol
+  playbook run hello_world --pack examples \
+    --vars name="Alice" \
+    --vars language="Spanish"
 
   # Copy to clipboard
   playbook run ship_blog \
@@ -169,7 +176,7 @@ Examples:
   playbook list
 
   # List pack playbooks
-  playbook list --pack security-audits
+  playbook list --pack examples
 ```
 
 ### playbook init
@@ -664,9 +671,9 @@ Output shows: {{my_var}} instead of actual value
 
 **Pack license error**
 ```
-Error: Pack 'security-audits' requires a license.
+Error: Pack 'my-pack' requires a license.
 ```
-→ Set environment variable: `export SECURITY_PACK_LICENSE="your-key"`
+→ Set environment variable as specified in the error message
 → Check manifest for correct `license_env` name.
 
 ---

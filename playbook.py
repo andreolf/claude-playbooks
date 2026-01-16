@@ -10,7 +10,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # ============================================================================
@@ -253,8 +253,9 @@ def cmd_run(args):
         vars_dict["input"] = input_path.read_text(encoding="utf-8")
 
     # Add standard vars
-    vars_dict.setdefault("date", datetime.utcnow().strftime("%Y-%m-%d"))
-    vars_dict.setdefault("time_utc", datetime.utcnow().strftime("%H:%M:%S"))
+    now = datetime.now(timezone.utc)
+    vars_dict.setdefault("date", now.strftime("%Y-%m-%d"))
+    vars_dict.setdefault("time_utc", now.strftime("%H:%M:%S"))
 
     # Prepare env for hooks
     env = os.environ.copy()
@@ -272,7 +273,7 @@ def cmd_run(args):
     rendered = render(template, vars_dict)
 
     # Create timestamped output filename
-    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     pack_suffix = f"_{args.pack}" if args.pack else ""
     out_file = OUT_DIR / f"{timestamp}_{args.name}{pack_suffix}.prompt.txt"
 
