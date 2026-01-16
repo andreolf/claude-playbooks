@@ -66,6 +66,11 @@ def render(template: str, vars_dict: dict) -> str:
 
 def load_manifest(pack_name: str) -> dict:
     """Load and parse pack manifest.json."""
+    if not re.match(r'^[a-zA-Z0-9_-]+$', pack_name):
+        raise ValueError(
+            f"Invalid pack name: '{pack_name}'. "
+            "Pack names must contain only alphanumeric characters, underscores, and hyphens."
+        )
     manifest_path = PACKS_DIR / pack_name / "meta" / "manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(

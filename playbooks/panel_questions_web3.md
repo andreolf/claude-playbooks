@@ -8,6 +8,7 @@ Audience: {{audience}}
 Panelists: {{panelists}}
 Goal: {{goal}}
 Avoid topics: {{avoid}}
+Duration: {{duration}} minutes
 Date: {{date}} (UTC {{time_utc}})
 
 TASK
