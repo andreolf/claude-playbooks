@@ -1,0 +1,13 @@
+{
+  "name": "devops",
+  "version": "1.0.0",
+  "description": "DevOps playbooks for incident management, runbooks, and migration planning",
+  "author": "Claude Playbooks",
+  "playbooks": [
+    "incident_postmortem",
+    "runbook",
+    "migration_plan"
+  ],
+  "requires_license": false,
+  "license_env": "DEVOPS_PACK_LICENSE"
+}
